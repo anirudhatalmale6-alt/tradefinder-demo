@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TradeFinder — Find Trusted Tradespeople Near You</title>
+  <meta name="description" content="Search verified local tradespeople, compare profiles, and request free quotes." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="brand" onclick="go('home');return false;">
+        <span class="brand-mark">◆</span> TradeFinder
+      </a>
+      <nav class="nav">
+        <a href="#" onclick="go('home');return false;">Home</a>
+        <a href="#" onclick="scrollToSearch();return false;">Find a Trade</a>
+        <a href="#" class="nav-cta" onclick="alert('Demo only — in the full build this opens the tradesperson sign-up flow.');return false;">List your business</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO / SEARCH -->
+  <section class="hero" id="hero">
+    <div class="container hero-inner">
+      <div class="badge">Demo · sample data</div>
+      <h1>Find trusted tradespeople<br />you can rely on</h1>
+      <p class="hero-sub">Search verified local professionals, compare real reviews, and request free quotes in minutes.</p>
+
+      <form class="search-bar" id="searchForm" onsubmit="runSearch(event)">
+        <div class="field">
+          <label>What do you need?</label>
+          <select id="catInput">
+            <option value="">All trades</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Where?</label>
+          <input type="text" id="cityInput" list="cityList" placeholder="Town or city" autocomplete="off" />
+          <datalist id="cityList"></datalist>
+        </div>
+        <button type="submit" class="btn-primary search-btn">Search</button>
+      </form>
+
+      <div class="trust-row">
+        <span>✔ ID &amp; insurance checked</span>
+        <span>✔ Verified reviews</span>
+        <span>✔ Free quotes</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- POPULAR CATEGORIES -->
+  <section class="section" id="popular">
+    <div class="container">
+      <h2 class="section-title">Popular trades</h2>
+      <div class="cat-grid" id="catGrid"></div>
+    </div>
+  </section>
+
+  <!-- RESULTS -->
+  <section class="section results-section" id="results" hidden>
+    <div class="container">
+      <div class="results-head">
+        <h2 class="section-title" id="resultsTitle">Results</h2>
+        <div class="results-tools">
+          <label>Sort:
+            <select id="sortSelect" onchange="renderResults()">
+              <option value="rating">Top rated</option>
+              <option value="reviews">Most reviewed</option>
+              <option value="name">Name (A–Z)</option>
+            </select>
+          </label>
+        </div>
+      </div>
+      <div class="cards" id="cardList"></div>
+      <p class="empty" id="emptyState" hidden>No tradespeople matched. Try another trade or city.</p>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p><strong>TradeFinder</strong> — interactive demo</p>
+      <p class="muted">Built as a proof-of-approach for the marketplace MVP. Data is illustrative. Full build: Node.js + PostgreSQL + Next.js with customer / tradesperson / admin roles, quotes, messaging, reviews, payments and an admin panel.</p>
+    </div>
+  </footer>
+
+  <!-- PROFILE MODAL -->
+  <div class="modal-overlay" id="profileModal" hidden onclick="if(event.target===this)closeModal('profileModal')">
+    <div class="modal profile-modal" role="dialog" aria-modal="true">
+      <button class="modal-close" onclick="closeModal('profileModal')">×</button>
+      <div id="profileBody"></div>
+    </div>
+  </div>
+
+  <!-- QUOTE MODAL -->
+  <div class="modal-overlay" id="quoteModal" hidden onclick="if(event.target===this)closeModal('quoteModal')">
+    <div class="modal quote-modal" role="dialog" aria-modal="true">
+      <button class="modal-close" onclick="closeModal('quoteModal')">×</button>
+      <div id="quoteBody"></div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
